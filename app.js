@@ -10,7 +10,7 @@ const KEY='dgx.v1', SKEY='dgx.sess.v1', CKEY='dgx.cfg.v1';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const loadFile=async n=>window.__D?.[n]??(await fetch(n)).json();
+const loadFile=async n=>window.__D?.[n]??(await fetch(n+'?t='+Date.now(),{cache:'no-store'})).json();
 
 let Q=[],byId={},META,DATA={},FIG=null,url={}; // Q、META 是当前科目；byId 含全部科目
 // 每题进度: [做过次数, 做对次数, 最近一次(1/0), 连对次数, 在错题本(1/0), 收藏(1/0), 时间戳]
@@ -229,6 +229,9 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-act],[dat
 $('r-q').addEventListener('input',e=>{ if(e.target.dataset.i==null)return; const id=S.ids[S.i],a=S.a[id]||={}; a.v||=[]; a.v[+e.target.dataset.i]=e.target.value; saveS(); if(e.target.tagName==='SELECT')$('r-q').querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('u',a.v.includes(x.dataset.w))) });
 $('r-q').addEventListener('submit',e=>{ e.preventDefault(); const id=S.ids[S.i],q=byId[id],a=S.a[id]||={}; if(S.mode==='exam')return go(1); a.v=q.b.map((_,i)=>$(`f-${id}-${i}`).value); if(!has(a)){$(`f-${id}-0`).focus();return} if(q.k==='cloze'){a.n=q.b.filter((b,i)=>good(q,i,a.v[i])).length;judge(id,a.n===q.b.length?1:0)} else judge(id,q.b.every((b,i)=>good(q,i,a.v[i]))?1:q.sp?0:null); if(a.ok===1)$('r-next').focus({preventScroll:true}) });
 document.querySelector('.subs').onclick=e=>{const b=e.target.closest('[data-sub-btn]');if(b&&b.dataset.subBtn!==C.sub)setSub(b.dataset.subBtn,1)};
+$('export').onclick=()=>{ const d=new Date(),pad=n=>String(n).padStart(2,'0'); const blob=new Blob([JSON.stringify(P)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`刷题进度-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000) };
+$('import').onclick=()=>$('imp-file').click();
+$('imp-file').onchange=e=>{ const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(String(r.result)); if(!d||typeof d!=='object'||!d.q) throw 0; const ch=merge(d); keep(KEY,P); save(); home(); open_('导入完成',ch?'<p style="margin-top:0">已把导入文件里的记录合并到当前进度：同一道题保留时间更新的记录。</p>':'<p style="margin-top:0">文件读取成功，但没有比当前进度更新的记录。</p>'); }catch{ open_('导入失败','<p style="margin-top:0">请选择从本页面导出的进度 JSON 文件。</p>'); } e.target.value='' }; r.readAsText(f) };
 $('sh-b').onchange=e=>{ if(!/^h[ze]$/.test(e.target.id))return; $('sh-b').classList.toggle('m'+e.target.id[1],e.target.checked); $('sh-b').querySelectorAll('.o').forEach(x=>x.classList.remove('o')) };
 $('sh-b').addEventListener('click',e=>{const t=e.target.closest('.z_,.e_');if(t)t.classList.toggle('o')});
 $('r-prev').onclick=()=>go(-1); $('r-next').onclick=()=>go(1);
@@ -255,7 +258,7 @@ async function boot(d){ try{
   if(d?.h&&!location.hash)history.replaceState(null,'',d.h);
   $('load').hidden=true; addEventListener('hashchange',route); route(); tick();
   loadFile('figs.json').then(f=>{FIG=Object.fromEntries(f.map(x=>[x.id,x.b]));paint()}).catch(()=>{$('live').textContent='电路图没有载入成功，请刷新页面。'});
-  sync() }
+  /* 进度只保存在本机 localStorage，不做云端同步 */ }
 window.claude?.hot?.snapshot?.(()=>({S,h:location.hash,sub:C.sub}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
