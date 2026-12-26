@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i), el=document.documentElement;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COL={g1:'#7a4522',g2:'#ec6a1f',g3:'#1f8a4c',g4:'#8d9196',g5:'#fbfbf8',g6:'#c5162e',u1:'#c5162e',u2:'#1b5fa8',u3:'#1f7a45',w1:'#b98a1f',w2:'#8f4a24',w3:'#7b3371',w4:'#2c3f93',w5:'#2f7fb5',w6:'#6d757d',m0:'#8f1d2c',m1:'#c5162e',m2:'#e06a1f',m3:'#b9801a',m4:'#2f7a45',m5:'#1b5fa8',m6:'#7b3371',m7:'#5a4a42'};
+const COL={g1:'#7a4522',g2:'#ec6a1f',g3:'#1f8a4c',g4:'#8d9196',g5:'#fbfbf8',g6:'#c5162e',u1:'#c5162e',u2:'#1b5fa8',u3:'#1f7a45',w1:'#b98a1f',w2:'#8f4a24',w3:'#7b3371',w4:'#2c3f93',w5:'#2f7fb5',w6:'#6d757d',m0:'#8f1d2c',m1:'#c5162e',m2:'#e06a1f',m3:'#b9801a',m4:'#2f7a45',m5:'#1b5fa8',m6:'#7b3371',m7:'#5a4a42',m8:'#357a6b',m9:'#8a5a2b',m10:'#4a5d8f'};
 const SUB={dg:{n:'电工学',file:'bank.json',unit:'章节',ty:{mc:'选择',fill:'填空'}},en:{n:'大学外语',file:'bank-en.json',unit:'单元',ty:{mc:'选择',cloze:'选词填空',fill:'填空',tr:'翻译'}},
   zy:{n:'专业外语',file:'bank-zy.json',unit:'单词',ty:{ec:'看英选中',sc:'例句选词',ce:'看中写英'}},
   my:{n:'马原',file:'bank-my.json',unit:'章',ty:{mc:'选择',tf:'判断',qa:'简答'}}};
@@ -123,7 +123,7 @@ function home(){
   const bd=st.map(s=>`<button class="bd" data-g="${s.g}" style="--c:${COL[s.g]};${s.g==='g5'?'--t:#c3beae;':''}--h:${(s.p*100).toFixed(1)}%" aria-label="${META.groups[s.g][0]} ${META.groups[s.g][1]}，已做 ${s.d}/${s.n}"><i></i></button>`).join('');
   $('pic').className=en()?'pen':zy()?'shf':'res'; $('pic').innerHTML=zy()?`<div class="tube">${bd}</div>`:en()?`<span class="rub"></span><span class="fer"></span><div class="tube">${bd}</div><span class="wood"></span>`:`<span class="cap l"></span><div class="tube">${bd}</div><span class="cap r"></span>`; $('labels').className=en()?'lb e':zy()?'lb f':'lb';
   const tb=$('pic').querySelector('.tube'); if(tb)tb.style.gridTemplateColumns=`repeat(${st.length},1fr)`;
-  $('labels').style.gridTemplateColumns=`repeat(${st.length},1fr)`;
+  $('labels').style.gridTemplateColumns=`repeat(${st.length},1fr)`; $('labels').style.fontSize=st.length>8?'12px':'';
   $('labels').innerHTML=st.map(s=>`<span><b>${META.groups[s.g][0].replace(' 章','')}</b>${s.d}/${s.n}</span>`).join('');
   const seg=(l,k,o)=>`<div class="seg"><span id="l-${k}">${l}</span><div role="group" aria-labelledby="l-${k}">${o.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(C[k])===String(v)}">${t}</button>`).join('')}</div></div>`;
   const T=SUB[C.sub].ty; $('set').innerHTML=seg('题型','k',[['','全部'],...Object.entries(T)])+seg('范围','r',ranges().filter(([k])=>k!=='doubt'))+seg('顺序','rand',[[0,'顺序'],[1,'随机']])+`<label class="ck"><input type="checkbox" id="c-auto" ${C.auto?'checked':''}>答对自动跳下一题</label>`;
