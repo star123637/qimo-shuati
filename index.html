@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>期末刷题</title>
+<meta name="claude:search" content="期末刷题软件，四科可切换：电工学（电工电子技术）305 题、大学外语（上）87 题、专业外语（机械英语）109 个单词、马克思主义基本原理（马原）复习题，带答案、解析、音标和朗读。可以按章节练习、做错题本、收藏、限时模拟考试、搜索题库、查小抄。黄色配色，电工学首页是一只大电阻，大学外语是一支铅笔，专业外语是一根阶梯轴，分段显示进度。quiz app, question bank, 题库, 电工学刷题, 英语刷题, 背单词, 机械英语单词。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f2124);--ink:light-dark(#1c1d1f,#ececea);--mut:light-dark(#5b5e63,#a9acb1);--line:light-dark(#dcdcd8,#3b3e43);--soft:light-dark(#f5f4ef,#292c30);--y:light-dark(#ffc914,#e9b412);--yk:#1d1a10;--ys:light-dark(#fff1bd,#4a3e14);--red:light-dark(#bd1026,#ff7b7b);--redbg:light-dark(#fdeaea,#46252a);--ok:light-dark(#08703d,#5fd496);--okbg:light-dark(#e4f5ea,#1d3a2b);--blue:light-dark(#12619c,#85c5f0);--num:"Barlow Semi Condensed","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{line-height:1.25;margin:0}h2{font-size:22px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-weight:600;white-space:nowrap}
+.b.p{background:var(--ink);color:var(--bg)}.b:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+sub,sup{font-size:.72em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin-inline:.15em;font-size:.94em}.fr>span+span{border-top:1.3px solid;padding-top:.1em}.fr>span{padding-inline:.2em}
+.sq{position:relative;display:inline-block;padding-left:.6em}.sq>svg{position:absolute;left:0;top:0;width:.62em;height:100%}.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}.sq>span{border-top:1.3px solid;padding:.05em .1em 0;display:inline-block;line-height:1.3}
+.ov{display:inline-block;border-top:1.4px solid;line-height:1.2;padding-top:.08em;margin-inline:.05em}
+.ph{position:relative;display:inline-block;line-height:1.3}.ph::before{content:"";position:absolute;left:52%;top:.02em;width:.17em;height:.17em;border-radius:50%;background:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--y);color:var(--yk);position:sticky;top:0;z-index:5}
+.top .w{display:flex;align-items:center;gap:4px 18px;min-height:54px;flex-wrap:wrap}
+.top h1{font-size:20px;font-weight:800}
+.top h1 a{color:inherit;text-decoration:none}
+.subs{display:flex;border:1.5px solid var(--yk);border-radius:6px;overflow:hidden;margin-right:auto}.subs button{border:0;background:none;min-height:36px;padding:0 14px;font-weight:600}.subs button[aria-pressed=true]{background:var(--yk);color:#fff}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;color:inherit;text-decoration:none;padding:0 12px;line-height:44px;font-weight:600;border-bottom:3px solid transparent}
+.top nav a[aria-current=page]{border-color:var(--yk)}
+.top .sys{display:flex;align-items:center;--claude-color:#1d1a10;--claude-background:transparent}
+@media(max-width:720px){.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.subs button{padding:0 11px;min-height:38px;margin:0}.top .w{padding-top:6px}.top nav{order:9;width:100%;justify-content:space-between}.top nav a{padding:0 6px;line-height:40px}}
+</style>
+<header class="top"><div class="w">
+  <h1><a href="#home">期末刷题</a></h1>
+  <div class="subs" role="group" aria-label="科目"><button data-sub-btn="dg" aria-pressed="true">电工学</button><button data-sub-btn="en" aria-pressed="false">大学外语</button><button data-sub-btn="zy" aria-pressed="false">专业外语</button><button data-sub-btn="my" aria-pressed="false">马原</button></div>
+  <nav aria-label="主菜单"><a href="#home">刷题</a><a href="#wrong">错题本</a><a href="#exam">模拟考</a><a href="#bank">题库</a><a href="#sheet" data-sheet>小抄</a></nav>
+  <div class="sys"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+</div></header>
+
+<main>
+<style>
+.hero{background:var(--y);color:var(--yk);padding-block:clamp(10px,2.4vw,26px) clamp(20px,3vw,34px);overflow:hidden}
+.hs{display:flex;align-items:flex-end;gap:12px 40px;flex-wrap:wrap}
+.hs dl{display:flex;gap:clamp(20px,4vw,44px);margin:0 auto 0 0}
+.hs dt{font-size:14px}.hs dd{margin:0;font:700 clamp(32px,5vw,46px)/1 var(--num)}.hs dd small{font-size:.5em;font-weight:600}
+.hb{display:flex;gap:10px;flex-wrap:wrap}
+.hero .b{border-color:var(--yk)}.hero .b.p{background:var(--yk);color:#fff}
+.res{position:relative;margin-top:clamp(18px,3vw,30px);display:flex;align-items:center;height:clamp(116px,17vw,184px)}
+.res::before{content:"";position:absolute;left:-60vw;right:-60vw;top:calc(50% - 5px);height:10px;background:linear-gradient(#f4f4f2 20%,#b9babb 55%,#77797c)}
+.cap{position:relative;z-index:1;flex:none;width:clamp(26px,6vw,70px);height:100%;background:linear-gradient(#b4dcf3,#6fb2dd 32%,#3f83b4 78%,#2b638d)}
+.cap.l{border-radius:44% 16% 16% 44%/50% 12% 12% 50%}.cap.r{border-radius:16% 44% 44% 16%/12% 50% 50% 12%}
+.tube{position:relative;flex:1;height:78%;margin-inline:-6px;display:grid;grid-template-columns:repeat(6,1fr);background:linear-gradient(#b4dcf3,#6fb2dd 32%,#3f83b4 78%,#2b638d)}
+.bd{position:relative;border:0;padding:0;background:none}
+.bd i{position:absolute;inset:0 22%;background:var(--t,color-mix(in srgb,var(--c) 38%,#fff));overflow:hidden}
+.bd i::before{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--c);transition:height .5s}
+.bd i::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff6,#fff0 34%,#0000 62%,#0005)}
+.bd:hover i,.bd:focus-visible i{inset-inline:14%}
+.pen{margin-top:clamp(20px,3.4vw,36px);display:flex;align-items:stretch;height:clamp(78px,11vw,118px)}
+.pen>*{flex:none}
+.rub{width:clamp(18px,4.6vw,54px);border-radius:14px 0 0 14px;background:linear-gradient(#f7b9b4,#ea8d88 45%,#c96a68)}
+.fer{width:clamp(16px,4vw,46px);background:repeating-linear-gradient(90deg,#0003 0 2px,#0000 2px 9px),linear-gradient(#f6f6f4,#c4c6c8 40%,#85888b)}
+.pen .tube{height:auto;margin:0;flex:1;grid-template-columns:repeat(3,1fr);background:none;gap:3px}
+.pen .bd i{inset:0;background:color-mix(in srgb,var(--c) 30%,#fff)}
+.pen .bd i::before{inset:0 auto 0 0;height:auto;width:var(--h);transition:width .5s}
+.pen .bd i::after{background:linear-gradient(#fff7 0 30%,#0000 30% 68%,#0004 68%)}
+.pen .bd:hover i,.pen .bd:focus-visible i{inset:0;filter:brightness(1.07)}
+.wood{width:clamp(46px,11vw,128px);background:linear-gradient(90deg,#0000 71%,#26272a 71%),linear-gradient(#f5dcb3 30%,#e6c088 30% 68%,#c99b5f 68%);clip-path:polygon(0 0,100% 50%,0 100%)}
+.shf{position:relative;margin-top:clamp(18px,3vw,32px);display:flex;height:clamp(104px,15vw,164px)}
+.shf::before{content:"";position:absolute;left:-60vw;right:-60vw;top:calc(50% - 1px);height:2px;z-index:2;background:repeating-linear-gradient(90deg,var(--yk) 0 26px,#0000 26px 32px,var(--yk) 32px 37px,#0000 37px 43px)}
+.shf .tube{flex:1;height:100%;margin:0;background:none}
+.shf .bd{--in:27%}.shf .bd:nth-child(2){--in:15%}.shf .bd:nth-child(3){--in:0%}.shf .bd:nth-child(4){--in:9%}.shf .bd:nth-child(5){--in:20%}.shf .bd:nth-child(6){--in:32%}
+.shf .bd i{inset:var(--in) 0;background:color-mix(in srgb,var(--c) 20%,#e6e8ea);border-inline:1px solid #0006;border-radius:3px}
+.shf .bd i::before{inset:0 auto 0 0;height:auto;width:var(--h);transition:width .5s}
+.shf .bd i::after{background:linear-gradient(#0003,#fff9 22%,#fff0 48%,#0000 60%,#0007)}
+.shf .bd:hover i,.shf .bd:focus-visible i{inset:var(--in) 0;filter:brightness(1.07)}
+.shf .bd:nth-child(3)::after{content:"";position:absolute;left:24%;right:24%;top:41%;height:18%;border-radius:99px;background:#0000002e;box-shadow:inset 0 2px 2px #0007}
+.lb.f{margin-inline:0}.lb.f b{font-family:inherit;font-size:1.05em}
+@media(max-width:520px){.lb.f b{font-size:1em}}
+.lb.e{grid-template-columns:repeat(3,1fr);margin-inline:clamp(34px,8.6vw,100px) clamp(46px,11vw,128px)}
+.lb{display:grid;grid-template-columns:repeat(6,1fr);margin:8px clamp(20px,calc(6vw - 6px),64px) 0;text-align:center;font-size:clamp(13px,1.7vw,15px);line-height:1.35}
+.lb b{display:block;font:700 1.25em/1.2 var(--num)}
+</style>
+<section id="v-home" hidden>
+  <div class="hero"><div class="w">
+    <div class="hs"><dl><div><dt>已做</dt><dd id="s-done">0</dd></div><div><dt>正确率</dt><dd id="s-rate">–</dd></div><div><dt>错题</dt><dd id="s-wrong">0</dd></div></dl>
+      <div class="hb"><button class="b" id="go-rand">随机 20 题</button><button class="b p" id="go-cont">开始刷题</button></div></div>
+    <div class="res" id="pic"></div>
+    <div class="lb" id="labels"></div>
+  </div></div>
+<style>
+.set{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:20px 14px;align-items:center}
+.seg{display:flex;align-items:center;gap:10px;font-size:15px}
+.seg>span{color:var(--mut)}
+.seg div{display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;min-height:40px;padding:0 12px;border-left:1px solid var(--line)}.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.ck input{width:20px;height:20px;accent-color:var(--ink)}
+.ch{list-style:none;margin:0 0 8px;padding:0;border-top:1.5px solid var(--ink)}
+.ch li{display:grid;grid-template-columns:14px 6.2em minmax(0,1fr) 11em auto;gap:0 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ch .c{align-self:stretch;background:var(--c);border:1px solid #0003}
+.ch .r{font:700 21px/1.2 var(--num)}
+.ch .t{font-weight:600}.ch .t small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.ch .m{font-size:14px;color:var(--mut)}
+.pg{display:block;height:8px;background:var(--soft);border:1px solid var(--line);margin-top:4px}.pg i{display:block;height:100%;background:var(--ink)}
+@media(max-width:720px){.ch li{grid-template-columns:10px minmax(0,1fr) auto;gap:2px 12px}.ch .c{grid-row:1/4}.ch .r{grid-column:2}.ch .t,.ch .m{grid-column:2}.ch .b{grid-column:3;grid-row:1/4}.seg{flex-wrap:wrap;gap:4px 10px}}
+.foot{color:var(--mut);font-size:14px;padding-block:10px 40px}.foot p{margin:0 0 6px;max-width:64em}
+.lk{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;min-height:32px}
+</style>
+  <div class="w">
+    <div class="set" id="set"></div>
+    <ul class="ch" id="chapters"></ul>
+    <div class="foot">
+      <p>答错的题自动进错题本，之后连续答对 2 次就移出。<span data-only="dg">色环颜色取自电阻色码：棕 1、红 2、橙 3、绿 5、灰 8、白 9，刚好对应章号。</span></p>
+      <p data-only="dg">题目和答案整理自 10 份课程测验卷；原卷没有解析，解析由 Claude 编写。有 <a href="#doubt" style="color:var(--blue)">4 道题的原卷答案存疑</a>，已逐题标出。</p>
+      <p data-only="en" hidden>题目整理自大学外语（上）前三个单元的综合作业，第二单元重复的 22 题已合并。第一、二单元用的是标准答案；第三单元用的是已提交、待批阅的作答，由 Claude 复核过，不是老师给的标准答案。解析都由 Claude 编写。有 <a href="#doubt" style="color:var(--blue)">1 道题不止一个选项说得通</a>。</p>
+      <p data-only="zy" hidden>109 个词、例句和音标来自“单词斩 · 机械英语”的词库；词组的音标由词库里单个词的音标拼成。例句的中文和记忆提示由 Claude 编写。单词按原来的顺序分成 6 组，组名是 Claude 起的。每个词有三种考法，共 327 题。</p>
+      <p data-only="my" hidden>题目和答案整理自《马克思主义基本原理》课程复习提纲（导论 + 第一至七章）。按章分成选择题、判断题和简答题，简答题可直接对照参考答案自测。小抄里是各章必背要点。</p>
+      <p><span id="sync">进度保存在这个浏览器里。</span> <button class="lk" id="reset">清空进度</button></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.run{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;padding-block:14px 110px}
+.rb{display:flex;align-items:center;gap:12px;font-size:15px}.rb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rb .n{margin-left:auto;font-size:20px;font-weight:700;white-space:nowrap}
+.rb .b{min-height:40px;padding:0 12px}
+.ln{height:5px;background:var(--line);margin:10px 0 18px}.ln i{display:block;height:100%;background:var(--y)}
+.q .meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mut);font-size:14px;align-items:center}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:13px;line-height:1.55}.tag.r{color:var(--red)}
+.q .st{font-size:18px;line-height:1.85;margin:8px 0 14px;overflow-wrap:anywhere}
+.blank{display:inline-block;min-width:4.2em;border-bottom:1.5px solid;margin-inline:.3em;text-align:center;font-style:normal;font-family:var(--num);color:var(--mut);font-size:.85em;line-height:1.3}
+.blank.v{color:var(--ok);font:inherit;font-weight:700;min-width:0;padding-inline:.4em;border-color:var(--ok)}
+.ans{margin:8px 0;padding:10px 14px;background:var(--okbg);border-left:4px solid var(--ok);border-radius:5px;line-height:1.9;font-size:16px;white-space:pre-wrap}
+.wd{font:700 1.35em/1.3 var(--num)}.phn{color:var(--mut);font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif}
+.say{min-height:32px;padding:0 9px;border:1.5px solid var(--line);border-radius:5px;background:none;font-size:14px;vertical-align:middle}[data-mute] .say{display:none}
+.cn,.tip{color:var(--mut);font-size:.92em}.hint{font:600 1.1em/1.6 Consolas,Menlo,monospace;overflow-wrap:anywhere}.hint+.blank{display:none}.hint+.blank.v{display:inline-block}
+.gap{display:inline-block;width:4.6em;border-bottom:1.5px solid;margin-inline:.2em}
+.wb{list-style:none;margin:10px 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:2px 12px;border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;font-size:16px}.wb.lg{grid-template-columns:minmax(0,1fr)}
+.wb b{display:inline-block;width:1.5em;font-family:var(--num)}.wb .u{color:var(--mut);text-decoration:line-through}
+.cz{min-height:38px;max-width:10.5em;padding:0 6px;margin:3px .2em;border:1.5px solid var(--ink);border-radius:5px;background:var(--bg);font-size:16px;vertical-align:middle}
+.ng{color:var(--red);margin-inline:.3em}
+.rf ul{margin:2px 0 8px;padding-left:1.2em;line-height:1.7}.rf{max-width:46em}
+.fi.tr{max-width:720px}.fi textarea{padding:10px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:inherit;font:inherit;font-size:17px;width:100%;resize:vertical}.fi.tr label{grid-template-columns:minmax(0,1fr);gap:4px}
+.fig{margin:0 0 16px}.fig img,.oi img{display:block;max-width:100%;height:auto;mix-blend-mode:multiply}
+.op{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.op.im{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:52px;height:100%;text-align:left;padding:8px 14px;background:none;border:1.5px solid var(--line);border-radius:6px;font-size:17px}
+.op button:not(:disabled):hover{border-color:var(--ink)}
+.op button:disabled{cursor:default;color:inherit}
+.op .k{font:700 19px/30px var(--num);width:30px;height:30px;text-align:center;border-radius:50%;background:var(--soft)}
+.op small{font-size:14px;font-weight:600}
+.op .sel{border-color:var(--ink)}.op .sel .k{background:var(--ink);color:var(--bg)}
+.op .good{border-color:var(--ok);background:var(--okbg)}.op .good .k{background:var(--ok);color:var(--bg)}.op .good small{color:var(--ok)}
+.op .bad{border-color:var(--red);background:var(--redbg)}.op .bad .k{background:var(--red);color:var(--bg)}.op .bad small{color:var(--red)}
+.fi{display:grid;gap:10px;max-width:560px}.fi label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.fi input,.tx{min-height:48px;padding:0 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);font-size:17px;width:100%}
+.fi .ro{display:flex;flex-wrap:wrap;gap:10px}
+.fb{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:12px}
+.fb h3{font-size:19px;margin-bottom:4px}.fb h3.g{color:var(--ok)}.fb h3.w0{color:var(--red)}
+.fb p{margin:6px 0;max-width:44em;line-height:1.95}
+.fb .dq{background:var(--ys);padding:10px 14px;border-radius:6px}
+.jd{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.act{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--ink);z-index:4;padding-bottom:env(safe-area-inset-bottom,0)}
+.act .w{display:flex;gap:8px;padding-block:9px}.act .b{padding:0 14px}.act .p{margin-left:auto;min-width:104px}
+.fav[aria-pressed=true]{background:var(--y);color:var(--yk);border-color:var(--yk)}
+.side{display:none}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.gd button{height:40px;border:1.5px solid var(--line);border-radius:5px;background:none;font:600 16px var(--num);padding:0}
+.gd .g{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.gd .w0{background:var(--redbg);color:var(--red);border-color:var(--red)}.gd .a{background:var(--soft);border-color:var(--mut)}.gd .cur{outline:3px solid var(--y);outline-offset:1px}
+@media(min-width:980px){.run{grid-template-columns:minmax(0,1fr) 262px}.side{display:block}.side .gd{max-height:calc(100vh - 210px);overflow:auto;position:sticky;top:76px;padding:4px}.act .grid{display:none}}
+@media(max-width:520px){.op.im{grid-template-columns:minmax(0,1fr)}.act .w{gap:6px}.act .b{padding:0 7px;font-size:15px;min-width:auto}.act .p{min-width:64px;padding:0 10px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.fig,.oi) img{filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme=dark] :is(.fig,.oi) img{filter:invert(1);mix-blend-mode:screen}
+</style>
+<section id="v-run" hidden>
+  <div class="w run"><div>
+    <div class="rb"><button class="b" id="r-back">退出</button><b id="r-title"></b><span class="n" id="r-pos"></span></div>
+    <div class="ln"><i id="r-line"></i></div>
+    <article class="q" id="r-q"></article>
+  </div><aside class="side"><div class="gd" id="r-grid"></div></aside></div>
+  <div class="act"><div class="w"><button class="b" id="r-prev">上一题</button><button class="b grid" id="r-card">题号</button><button class="b" id="r-sheet" data-sheet>小抄</button><button class="b fav" id="r-fav" aria-pressed="false">收藏</button><button class="b p" id="r-next">下一题</button></div></div>
+</section>
+
+<style>
+.pn{padding-block:26px 60px}.pn h2{font-size:26px;margin-bottom:6px}.pn .sub{color:var(--mut);margin:0 0 18px;max-width:46em}
+.fm{display:grid;gap:18px;max-width:640px}.fm fieldset{border:0;padding:0;margin:0}.fm legend{font-weight:700;padding:0;margin-bottom:4px}
+.cks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 18px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.nums label{font-size:15px;font-weight:600}
+.score{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:flex-end;background:var(--y);color:var(--yk);margin-bottom:22px;padding:18px 20px;border-radius:8px}
+.score strong{font:700 76px/.95 var(--num)}.score p{margin:0}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;max-width:640px;margin:0 0 24px}.bars .pg{margin:0;height:14px}
+.hist{list-style:none;padding:0;margin:0}.hist li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}.hist b{font:700 24px/1 var(--num)}
+.list{display:grid;gap:26px}.list .q{border-top:1.5px solid var(--ink);padding-top:12px}.list .q .st{font-size:17px}
+.flt{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.flt select,.flt input{min-height:46px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);width:100%;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:18px}
+@media(max-width:720px){.flt{grid-template-columns:repeat(3,minmax(0,1fr))}.flt input{grid-column:1/-1}.flt select{padding:0 4px;font-size:16px}}
+</style>
+<section id="v-exam" hidden><div class="w pn">
+  <h2>模拟考试</h2><p class="sub">按章节随机抽题，做完再一起看对错。离开页面时计时不停，时间到自动交卷。</p>
+  <form class="fm" id="ex-form">
+    <fieldset><legend id="ex-lg">考哪些章节</legend><div class="cks" id="ex-ch"></div></fieldset>
+    <div class="nums"><label><span id="ex-mcl">选择题数</span><input class="tx n" id="ex-mc" type="number" inputmode="numeric" min="0" max="215" value="25"></label><label><span id="ex-fl">填空题数</span><input class="tx n" id="ex-fi" type="number" inputmode="numeric" min="0" max="90" value="10"></label><label>限时（分钟）<input class="tx n" id="ex-min" type="number" inputmode="numeric" min="5" max="240" value="60"></label></div>
+    <div class="row"><button class="b p">开始考试</button><span id="ex-msg" role="status" style="color:var(--mut)"></span></div>
+  </form>
+  <div id="ex-hist"></div>
+</div></section>
+
+<section id="v-report" hidden><div class="w pn" id="rep-b"></div></section>
+
+<section id="v-bank" hidden><div class="w pn">
+  <h2 id="bk-t">题库</h2><p class="sub" id="bk-sub"></p>
+  <div class="flt"><input id="bk-s" type="search" placeholder="搜题目，例如 稳压管" aria-label="搜索题目"><select id="bk-g" aria-label="章节"></select><select id="bk-k" aria-label="题型"><option value="">全部题型</option></select><select id="bk-r" aria-label="范围"></select></div>
+  <div class="row"><b id="bk-n" role="status"></b><button class="b p" id="bk-go">用这些题开始刷</button><label class="ck"><input type="checkbox" id="bk-hide">先遮住答案</label></div>
+  <div class="list" id="bk-list"></div>
+  <p><button class="b" id="bk-more">再显示 20 题</button></p>
+</div></section>
+
+<style>
+.sh{border-top:1.5px solid var(--ink);margin:0 0 30px}.sh div{display:grid;grid-template-columns:9em minmax(0,1.1fr) minmax(0,1.5fr);gap:4px 20px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.sh dt{font-weight:700}.sh dd{margin:0}.sh .f{font-size:18px;line-height:1.9}.sh .e{color:var(--mut);font-size:15px}
+.sh+h3{margin-top:8px}.shh{font-size:19px;margin:0 0 10px;scroll-margin-top:110px}
+@media(max-width:720px){.sh div{grid-template-columns:minmax(0,1fr);gap:0}}
+.vl{border-top:1.5px solid var(--ink);margin-bottom:30px}.vl article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.5fr);gap:4px 24px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.vl .wd{font-size:21px}dialog .vl article{grid-template-columns:minmax(0,1fr)}@media(max-width:720px){.vl article{grid-template-columns:minmax(0,1fr)}}
+.mz .z_:not(.o),.me .e_:not(.o){color:transparent;background:var(--soft);outline:1px dashed var(--mut);outline-offset:-1px;border-radius:4px;cursor:pointer}.mz .tip:not(.z_){visibility:hidden}.me article>div:last-child span[lang] b{color:transparent;background:var(--soft)}
+dialog{border:0;border-radius:10px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 24px));max-height:86vh;box-shadow:0 12px 50px #0006}
+dialog::backdrop{background:#0008}
+dialog header{position:sticky;top:0;background:var(--y);color:var(--yk);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;font-weight:700;z-index:1}
+dialog header .b{border-color:var(--yk);min-height:40px}
+dialog .in{padding:16px 18px 20px}dialog .in .sh div{grid-template-columns:minmax(0,1fr);gap:0}
+.load{padding:40px 0;color:var(--mut)}
+</style>
+<section id="v-sheet" hidden><div class="w pn"><h2 data-sheet>小抄</h2><p class="sub"><span data-only="dg">公式和口诀，每条都写了符号的意思。</span><span data-only="en" hidden>考过的词和搭配，按单元排。</span><span data-only="zy" hidden>109 个词的音标、释义和例句，可以遮住一边自己背。</span><span data-only="my" hidden>各章必背要点，按章排列，考前快速过一遍。</span><span data-only="dg en my">做题时点底部的“小抄”，只看当前这一组。</span></p><div id="sh-b"></div></div></section>
+<div class="w load" id="load" role="status">正在载入题库…</div>
+</main>
+<dialog id="dlg"><header><span id="dlg-t"></span><button class="b" id="dlg-x">关闭</button></header><div class="in" id="dlg-b"></div></dialog>
+<div id="live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
