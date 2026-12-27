@@ -6,7 +6,7 @@ const SUB={dg:{n:'电工学',file:'bank.json',unit:'章节',ty:{mc:'选择',fill
   zy:{n:'专业外语',file:'bank-zy.json',unit:'单词',ty:{ec:'看英选中',sc:'例句选词',ce:'看中写英'}},
   my:{n:'马原',file:'bank-my.json',unit:'章',ty:{mc:'选择',tf:'判断',qa:'简答'}}};
 const ty=q=>q.y||q.k, subOf=q=>q.p==='w'?'zy':q.p[0]==='e'?'en':q.p[0]==='m'?'my':'dg';
-const KEY='dgx.v1', SKEY='dgx.sess.v1', CKEY='dgx.cfg.v1';
+const KEY='dgx.v1', SKEY='dgx.sess.v1', CKEY='dgx.cfg.v1', RKEY='dgx.recite.v1';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -15,6 +15,7 @@ const loadFile=async n=>window.__D?.[n]??(await fetch(n+'?t='+Date.now(),{cache:
 let Q=[],byId={},META,DATA={},FIG=null,url={}; // Q、META 是当前科目；byId 含全部科目
 // 每题进度: [做过次数, 做对次数, 最近一次(1/0), 连对次数, 在错题本(1/0), 收藏(1/0), 时间戳]
 let P={z:0,x:{dg:0,en:0,zy:0,my:0},q:{},ex:[]}, S=null, C={k:'',r:'',rand:0,auto:0,sub:'dg'};
+let R={my:{},zy:{}}, RV={sub:'',g:'',f:'',dir:'e2c',rand:0,idx:0,items:[],show:false,key:''};
 const en=()=>C.sub==='en', zy=()=>C.sub==='zy', my=()=>C.sub==='my', skey=()=>SKEY+(C.sub==='dg'?'':'.'+C.sub);
 const rec=id=>P.q[id]||[0,0,0,0,0,0,0];
 const GS=()=>Object.keys(META.groups);
@@ -201,6 +202,79 @@ $('bk-go').onclick=()=>start(hits.map(q=>q.id),$('bk-t').textContent+($('bk-s').
 /* ---------- 小抄 ---------- */
 const wlist=g=>`<div class="vl">${META.words[g].map(([w,ph,pos,z,sen,sz,tip,t])=>`<article><div><span class="wd e_">${w}</span> <button type="button" class="say" data-act="say" data-t="${esc(t)}" aria-label="朗读 ${esc(w)}">朗读</button><br><span class="phn">${ph}</span></div><div><b class="z_">${pos} ${z}</b><br><span class="tip">${tip}</span></div><div><span lang="en">${sen}</span><br><span class="tip z_">${sz}</span></div></article>`).join('')}</div>`;
 const sheet=g=>zy()?wlist(g):`<dl class="sh">${META.sheets[g].map(([a,b,c])=>`<div><dt>${a}</dt><dd class="f">${b}</dd><dd class="e">${c}</dd></div>`).join('')}</dl>`;
+
+/* ---------- 背诵模式 ---------- */
+const reciteItems=sub=>{
+  if(sub==='my')return DATA.my.list.filter(q=>q.k==='qa').map(q=>({id:q.id,g:q.g,group:DATA.my.groups[q.g][0],q:q.s.replace(/<br>\s*<i class="blank"><\/i>/g,'').replace(/<i class="blank"><\/i>/g,'').trim(),a:q.b[0].d,tip:q.x,kind:'my'}));
+  if(sub==='zy'){ const out=[]; for(const[g,arr]of Object.entries(DATA.zy.words))arr.forEach((w,i)=>out.push({id:g+'-'+i,g,group:DATA.zy.groups[g][0],word:w[0],ph:w[1],pos:w[2],zh:w[3],sen:w[4],sz:w[5],tip:w[6],tts:w[7],kind:'zy'})); return out }
+  return [];
+};
+function recite(){
+  const sub=C.sub;
+  if(sub!=='my'&&sub!=='zy'){ $('rc-title').textContent='背诵'; $('rc-sub').textContent='背诵功能支持马原和专业外语，点击下面按钮或切换顶部科目。'; $('rc-pick').hidden=false; $('rc-wrap').hidden=true; return }
+  $('rc-pick').hidden=true; $('rc-wrap').hidden=false;
+  const isMy=sub==='my';
+  $('rc-title').textContent=isMy?'马原提纲背诵':'专业外语单词背诵';
+  $('rc-sub').textContent=isMy?'提纲共 51 个要点：先自己回忆，再点“显示答案”对照；标记“记住了”后会保存在本机。':'必背单词共 109 个：看英文想中文，或切换“看中文想英文”；可朗读、看例句，记住状态保存在本机。';
+  $('rc-dir').style.display=isMy?'none':'';
+  if(RV.sub!==sub){ RV.sub=sub; RV.g=''; RV.f=''; RV.dir='e2c'; RV.rand=0; RV.idx=0; RV.show=false; RV.items=[]; RV.key=''; $('rc-f').value=''; $('rc-dir').value='e2c'; $('rc-rand').checked=false }
+  const items=reciteItems(sub);
+  const gs=Object.keys(DATA[sub].groups).filter(g=>items.some(x=>x.g===g));
+  const gsel=$('rc-g'), old=RV.g;
+  gsel.innerHTML='<option value="">全部分组</option>'+gs.map(g=>`<option value="${g}">${esc(DATA[sub].groups[g][0])}（${items.filter(x=>x.g===g).length}）</option>`).join('');
+  gsel.value=gs.includes(old)?old:''; RV.g=gsel.value;
+  const key=[sub,RV.g,RV.f,RV.rand].join('|');
+  if(RV.key!==key){ RV.key=key; reciteLoad() } else reciteCard();
+}
+function reciteLoad(){
+  const sub=C.sub; if(sub!=='my'&&sub!=='zy')return;
+  let a=reciteItems(sub).filter(x=>(!RV.g||x.g===RV.g)&&(RV.f===''||(RV.f==='1'?R[sub][x.id]===1:R[sub][x.id]!==1)));
+  if(RV.rand)a=shuffle(a);
+  RV.items=a; RV.idx=0; RV.show=false; reciteCard();
+}
+function reciteCard(){
+  const sub=C.sub; if(sub!=='my'&&sub!=='zy')return;
+  const all=reciteItems(sub), items=RV.items||[], n=items.length;
+  const knownAll=all.filter(x=>R[sub][x.id]===1).length;
+  const group=RV.g?DATA[sub].groups[RV.g][0]:'全部分组';
+  const ft=RV.f==='1'?'已记住':RV.f==='0'?'还没记住':'';
+  $('rc-stat').innerHTML=`已记住 ${knownAll} / ${all.length}${RV.g||RV.f?`　当前筛选：${esc(group)}${ft?' · '+ft:''}，共 ${n} 张`:''}`;
+  $('rc-pos').textContent=n?`${RV.idx+1} / ${n}`:'0 / 0';
+  const card=$('rc-card');
+  if(!n){ card.innerHTML=`<div class="rc-empty">${RV.f==='1'?'还没有标记“记住了”的卡片。':'没有符合条件的卡片。'}</div>`; for(const id of ['rc-show','rc-again','rc-known','rc-prev','rc-next'])$(id).disabled=true; return }
+  for(const id of ['rc-show','rc-again','rc-known','rc-prev','rc-next'])$(id).disabled=false;
+  RV.idx=Math.min(Math.max(0,RV.idx),n-1);
+  const it=items[RV.idx], st=R[sub][it.id];
+  $('rc-show').textContent=RV.show?'隐藏答案':'显示答案';
+  $('rc-known').textContent=st===1?'✓ 已记住':'✓ 记住了';
+  const knownTag=`${esc(it.group)}${st===1?' · 已记住':st===0?' · 还没记住':''}`;
+  if(sub==='my'){
+    card.innerHTML=`<div class="rc-tag">${knownTag}</div><div class="rc-q">${esc(it.q)}</div>`+
+      (RV.show?`<div class="rc-div"></div><div class="rc-a">${esc(it.a)}</div>${it.tip?`<p class="tip">提示：${esc(it.tip)}</p>`:''}`:'<div class="rc-hint">先在心里回忆一遍，再点“显示答案”对照</div>');
+  } else {
+    const sayBtn=`<button type="button" class="say" data-act="say" data-t="${esc(it.tts)}">朗读</button>`;
+    const ex=`<div class="rc-ex"><span lang="en">${it.sen}</span> ${sayBtn}<br><span class="tip">${esc(it.sz)}</span></div>`;
+    if(RV.dir==='c2e'){
+      if(!RV.show)card.innerHTML=`<div class="rc-tag">${knownTag}</div><div class="rc-mean">${esc(it.pos)} ${esc(it.zh)}</div><div class="rc-hint">想一想英文怎么说，再点“显示答案”</div>`;
+      else card.innerHTML=`<div class="rc-tag">${knownTag}</div><div class="rc-mean">${esc(it.pos)} ${esc(it.zh)}</div><div class="rc-div"></div><div class="rc-word">${esc(it.word)} <span class="phn">${esc(it.ph)}</span></div><div>${sayBtn}</div>${ex}${it.tip?`<p class="tip">提示：${esc(it.tip)}</p>`:''}`;
+    } else {
+      if(!RV.show)card.innerHTML=`<div class="rc-tag">${knownTag}</div><div class="rc-word">${esc(it.word)}</div><div class="phn">${esc(it.ph)}</div><div>${sayBtn}</div><div class="rc-hint">想一想中文意思，再点“显示答案”</div>`;
+      else card.innerHTML=`<div class="rc-tag">${knownTag}</div><div class="rc-word">${esc(it.word)} <span class="phn">${esc(it.ph)}</span></div><div><b class="rc-mean">${esc(it.pos)} ${esc(it.zh)}</b></div><div class="rc-div"></div>${ex}${it.tip?`<p class="tip">提示：${esc(it.tip)}</p>`:''}`;
+    }
+  }
+}
+function reciteGo(d){ const n=RV.items.length; if(!n)return; RV.idx=(RV.idx+d+n)%n; RV.show=false; reciteCard() }
+function reciteMark(v){ const sub=C.sub, it=RV.items[RV.idx]; if(!it)return; R[sub][it.id]=v; keep(RKEY,R); reciteGo(1) }
+$('rc-prev').onclick=()=>reciteGo(-1); $('rc-next').onclick=()=>reciteGo(1);
+$('rc-show').onclick=()=>{RV.show=!RV.show;reciteCard()};
+$('rc-known').onclick=()=>reciteMark(1); $('rc-again').onclick=()=>reciteMark(0);
+$('rc-card').onclick=e=>{if(e.target.closest('button'))return; RV.show=!RV.show; reciteCard()};
+$('rc-g').onchange=e=>{RV.g=e.target.value;RV.key='';recite()};
+$('rc-f').onchange=e=>{RV.f=e.target.value;RV.key='';recite()};
+$('rc-rand').onchange=e=>{RV.rand=e.target.checked?1:0;RV.key='';recite()};
+$('rc-dir').onchange=e=>{RV.dir=e.target.value;RV.show=false;reciteCard()};
+document.querySelectorAll('[data-rec-sub]').forEach(b=>b.onclick=()=>setSub(b.dataset.recSub,1));
+addEventListener('keydown',e=>{ if($('v-recite').hidden||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return; if(e.key===' '){e.preventDefault();RV.show=!RV.show;reciteCard()} else if(e.key==='ArrowRight')reciteGo(1); else if(e.key==='ArrowLeft')reciteGo(-1); });
 function open_(t,h){ $('dlg-t').textContent=t; $('dlg-b').innerHTML=h; if(!$('dlg').open)$('dlg').showModal(); $('dlg').scrollTop=0 }
 function say(t,b){ const sy=window.speechSynthesis; if(!sy)return; sy.cancel(); const u=new SpeechSynthesisUtterance(t), v=sy.getVoices(); u.lang='en-GB'; u.rate=.9; u.voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; u.onerror=e=>{if(!/cancel|interrupt/.test(e.error||'')){b.textContent='读不出';b.title='这台设备没有英文语音'}}; sy.speak(u) }
 if(!window.speechSynthesis)el.dataset.mute='1';
@@ -225,13 +299,13 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-act],[dat
   else if(A==='unmask'){ const q=byId[b.dataset.id]; b.closest('.q').innerHTML=card(q,{},'key') }
   else if(A==='submit')ask(); else if(A==='doSubmit')submit(); else if(A==='close')$('dlg').close();
   else if(A==='again')start(S.ids.filter(i=>S.a[i]?.ok===0),'重做错题');
-  else if(A==='wipe'){ const t=Date.now(); P.x[C.sub]=t; Q.forEach(q=>{if(P.q[q.id])P.q[q.id]=[0,0,0,0,0,0,t]}); P.ex=P.ex.filter(e=>(e.b||'dg')!==C.sub); S=null; saveS(); save(); $('dlg').close(); home() } });
+  else if(A==='wipe'){ const t=Date.now(); P.x[C.sub]=t; Q.forEach(q=>{if(P.q[q.id])P.q[q.id]=[0,0,0,0,0,0,t]}); P.ex=P.ex.filter(e=>(e.b||'dg')!==C.sub); if(R[C.sub]){R[C.sub]={};keep(RKEY,R)} S=null; saveS(); save(); $('dlg').close(); home() } });
 $('r-q').addEventListener('input',e=>{ if(e.target.dataset.i==null)return; const id=S.ids[S.i],a=S.a[id]||={}; a.v||=[]; a.v[+e.target.dataset.i]=e.target.value; saveS(); if(e.target.tagName==='SELECT')$('r-q').querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('u',a.v.includes(x.dataset.w))) });
 $('r-q').addEventListener('submit',e=>{ e.preventDefault(); const id=S.ids[S.i],q=byId[id],a=S.a[id]||={}; if(S.mode==='exam')return go(1); a.v=q.b.map((_,i)=>$(`f-${id}-${i}`).value); if(!has(a)){$(`f-${id}-0`).focus();return} if(q.k==='cloze'){a.n=q.b.filter((b,i)=>good(q,i,a.v[i])).length;judge(id,a.n===q.b.length?1:0)} else judge(id,q.b.every((b,i)=>good(q,i,a.v[i]))?1:q.sp?0:null); if(a.ok===1)$('r-next').focus({preventScroll:true}) });
 document.querySelector('.subs').onclick=e=>{const b=e.target.closest('[data-sub-btn]');if(b&&b.dataset.subBtn!==C.sub)setSub(b.dataset.subBtn,1)};
-$('export').onclick=()=>{ const d=new Date(),pad=n=>String(n).padStart(2,'0'); const blob=new Blob([JSON.stringify(P)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`刷题进度-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000) };
+$('export').onclick=()=>{ const d=new Date(),pad=n=>String(n).padStart(2,'0'); const blob=new Blob([JSON.stringify({...P,recite:R})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`刷题进度-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000) };
 $('import').onclick=()=>$('imp-file').click();
-$('imp-file').onchange=e=>{ const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(String(r.result)); if(!d||typeof d!=='object'||!d.q) throw 0; const ch=merge(d); keep(KEY,P); save(); home(); open_('导入完成',ch?'<p style="margin-top:0">已把导入文件里的记录合并到当前进度：同一道题保留时间更新的记录。</p>':'<p style="margin-top:0">文件读取成功，但没有比当前进度更新的记录。</p>'); }catch{ open_('导入失败','<p style="margin-top:0">请选择从本页面导出的进度 JSON 文件。</p>'); } e.target.value='' }; r.readAsText(f) };
+$('imp-file').onchange=e=>{ const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(String(r.result)); if(!d||typeof d!=='object'||!d.q) throw 0; const ch=merge(d); if(d.recite&&typeof d.recite==='object'){ for(const sub of ['my','zy']) if(d.recite[sub]&&typeof d.recite[sub]==='object'){ R[sub]||={}; for(const [id,v] of Object.entries(d.recite[sub])) if(v===0||v===1) R[sub][id]=v } keep(RKEY,R) } keep(KEY,P); save(); home(); open_('导入完成',ch?'<p style="margin-top:0">已把导入文件里的记录合并到当前进度：同一道题保留时间更新的记录。</p>':'<p style="margin-top:0">文件读取成功，但没有比当前进度更新的记录。</p>'); }catch{ open_('导入失败','<p style="margin-top:0">请选择从本页面导出的进度 JSON 文件。</p>'); } e.target.value='' }; r.readAsText(f) };
 $('sh-b').onchange=e=>{ if(!/^h[ze]$/.test(e.target.id))return; $('sh-b').classList.toggle('m'+e.target.id[1],e.target.checked); $('sh-b').querySelectorAll('.o').forEach(x=>x.classList.remove('o')) };
 $('sh-b').addEventListener('click',e=>{const t=e.target.closest('.z_,.e_');if(t)t.classList.toggle('o')});
 $('r-prev').onclick=()=>go(-1); $('r-next').onclick=()=>go(1);
@@ -243,18 +317,19 @@ addEventListener('keydown',e=>{ if($('v-run').hidden||$('dlg').open||e.ctrlKey||
   if(o&&k.length===1){document.querySelector(`#r-q [data-o="${o}"]:not(:disabled)`)?.click()} else if(k==='ARROWRIGHT')go(1); else if(k==='ARROWLEFT')go(-1); else if(k==='S')$('r-fav').click(); else if(k==='R')$('r-q').querySelector('.say')?.click(); else if(k==='ENTER'&&!/BUTTON|A/.test(e.target.tagName))go(1) });
 
 /* ---------- 路由与启动 ---------- */
-const V=['home','run','exam','report','bank','sheet'];
+const V=['home','run','exam','report','bank','sheet','recite'];
 function route(){ let h=location.hash.slice(1)||'home'; const m={wrong:'wrong',doubt:'doubt',bank:''}; let v=h in m?'bank':V.includes(h)?h:'home';
   if(v==='run'&&(!S||S.end))v='home'; if(v==='report'&&!S?.end)v='home';
   for(const x of V)$('v-'+x).hidden=x!==v;
   document.querySelectorAll('.top nav a').forEach(a=>{const t=a.hash.slice(1);(t===h||(t===(S?.mode==='exam'?'exam':'home')&&(v==='run'||v==='report'))||(t==='home'&&v==='home'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(v==='home')home(); if(v==='run'){run();tick()} if(v==='exam')examView(); if(v==='report')report(); if(v==='bank')bank(h==='bank'?'':h);
+  if(v==='recite')recite();
   if(v==='sheet'&&!$('sh-b').childElementCount)$('sh-b').innerHTML=(zy()?'<div class="row"><label class="ck"><input type="checkbox" id="hz">遮住中文</label><label class="ck"><input type="checkbox" id="he">遮住英文单词</label><span class="tip">点一下遮住的地方就能看</span></div>':'')+GS().map(g=>`<h3 class="shh">${META.groups[g][0]} ${META.groups[g][1]}</h3>${sheet(g)}`).join('');
   scrollTo(0,0) }
 async function boot(d){ try{
     await Promise.all(Object.entries(SUB).map(async([k,s])=>{const b=await loadFile(s.file);DATA[k]={...b[0],list:b.slice(1)};DATA[k].list.forEach(q=>{byId[q.id]=q;if(!q.x){const e=byId[`w-${q.n}-e`];q.x=e.x;q.tx=e.tx}})}));
   }catch(e){ $('load').textContent='题库没有载入成功，请刷新页面再试。'; return }
-  Object.assign(C,read(CKEY,{})); if(d?.sub)C.sub=d.sub; setSub(C.sub); merge(read(KEY,null)); const s=d?.S??read(skey(),null); if(s?.ids?.length&&s.ids.every(i=>byId[i]))S=s;
+  Object.assign(C,read(CKEY,{})); if(d?.sub)C.sub=d.sub; R=read(RKEY,{})||{}; R.my=R.my||{}; R.zy=R.zy||{}; setSub(C.sub); merge(read(KEY,null)); const s=d?.S??read(skey(),null); if(s?.ids?.length&&s.ids.every(i=>byId[i]))S=s;
   if(d?.h&&!location.hash)history.replaceState(null,'',d.h);
   $('load').hidden=true; addEventListener('hashchange',route); route(); tick();
   loadFile('figs.json').then(f=>{FIG=Object.fromEntries(f.map(x=>[x.id,x.b]));paint()}).catch(()=>{$('live').textContent='电路图没有载入成功，请刷新页面。'});

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>期末刷题</title>
-<meta name="claude:search" content="期末刷题软件，四科可切换：电工学（电工电子技术）305 题、大学外语（上）87 题、专业外语（机械英语）109 个单词、马克思主义基本原理（马原）复习题，带答案、解析、音标和朗读。可以按章节练习、做错题本、收藏、限时模拟考试、搜索题库、查小抄。黄色配色，电工学首页是一只大电阻，大学外语是一支铅笔，专业外语是一根阶梯轴，分段显示进度。quiz app, question bank, 题库, 电工学刷题, 英语刷题, 背单词, 机械英语单词。">
+<meta name="claude:search" content="期末刷题软件，四科可切换：电工学（电工电子技术）305 题、大学外语（上）87 题、专业外语（机械英语）109 个单词、马克思主义基本原理（马原）复习题，带答案、解析、音标和朗读。可以按章节练习、背诵模式、做错题本、收藏、限时模拟考试、搜索题库、查小抄。黄色配色，电工学首页是一只大电阻，大学外语是一支铅笔，专业外语是一根阶梯轴，分段显示进度。quiz app, question bank, 题库, 电工学刷题, 英语刷题, 背单词, 机械英语单词。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
@@ -45,7 +45,7 @@ sub,sup{font-size:.72em;line-height:0}
 <header class="top"><div class="w">
   <h1><a href="#home">期末刷题</a></h1>
   <div class="subs" role="group" aria-label="科目"><button data-sub-btn="dg" aria-pressed="true">电工学</button><button data-sub-btn="en" aria-pressed="false">大学外语</button><button data-sub-btn="zy" aria-pressed="false">专业外语</button><button data-sub-btn="my" aria-pressed="false">马原</button></div>
-  <nav aria-label="主菜单"><a href="#home">刷题</a><a href="#wrong">错题本</a><a href="#exam">模拟考</a><a href="#bank">题库</a><a href="#sheet" data-sheet>小抄</a></nav>
+  <nav aria-label="主菜单"><a href="#home">刷题</a><a href="#wrong">错题本</a><a href="#exam">模拟考</a><a href="#bank">题库</a><a href="#sheet" data-sheet>小抄</a><a href="#recite" data-only="my zy" hidden>背诵</a></nav>
   <div class="sys"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
 </div></header>
 
@@ -125,9 +125,9 @@ sub,sup{font-size:.72em;line-height:0}
       <p>答错的题自动进错题本，之后连续答对 2 次就移出。<span data-only="dg">色环颜色取自电阻色码：棕 1、红 2、橙 3、绿 5、灰 8、白 9，刚好对应章号。</span></p>
       <p data-only="dg">题目和答案整理自 10 份课程测验卷；原卷没有解析，解析由 Claude 编写。有 <a href="#doubt" style="color:var(--blue)">4 道题的原卷答案存疑</a>，已逐题标出。</p>
       <p data-only="en" hidden>题目整理自大学外语（上）前三个单元的综合作业，第二单元重复的 22 题已合并。第一、二单元用的是标准答案；第三单元用的是已提交、待批阅的作答，由 Claude 复核过，不是老师给的标准答案。解析都由 Claude 编写。有 <a href="#doubt" style="color:var(--blue)">1 道题不止一个选项说得通</a>。</p>
-      <p data-only="zy" hidden>109 个词、例句和音标来自“单词斩 · 机械英语”的词库；词组的音标由词库里单个词的音标拼成。例句的中文和记忆提示由 Claude 编写。单词按原来的顺序分成 6 组，组名是 Claude 起的。每个词有三种考法，共 327 题。</p>
-      <p data-only="my" hidden>题目和答案整理自《马克思主义基本原理》课程复习提纲（导论 + 第一至七章）和最后三次作业（120 题）。按章/按作业分成选择题、判断题和简答题，简答题可直接对照参考答案自测；作业中的 11 道原错题已标注提醒。小抄里是各章必背要点。</p>
-      <p><span id="sync">进度只保存在当前浏览器（本机），不会上传服务器；换设备不同步，可导出备份。</span> <button class="lk" id="export">导出进度</button> <button class="lk" id="import">导入进度</button> <input type="file" id="imp-file" accept=".json,application/json" hidden> <button class="lk" id="reset">清空进度</button></p>
+      <p data-only="zy" hidden>109 个词、例句和音标来自“单词斩 · 机械英语”的词库；词组的音标由词库里单个词的音标拼成。例句的中文和记忆提示由 Claude 编写。单词按原来的顺序分成 6 组，组名是 Claude 起的。每个词有三种考法，共 327 题；点顶部“背诵”可以按单词卡片自测。</p>
+      <p data-only="my" hidden>题目和答案整理自《马克思主义基本原理》课程复习提纲（导论 + 第一至七章）和最后三次作业（120 题）。按章/按作业分成选择题、判断题和简答题，简答题可直接对照参考答案自测；作业中的 11 道原错题已标注提醒。点顶部“背诵”可以按提纲卡片背要点，小抄里是各章必背总结。</p>
+      <p><span id="sync">刷题和背诵记录只保存在当前浏览器（本机），不会上传服务器；换设备不同步，可导出备份。</span> <button class="lk" id="export">导出进度</button> <button class="lk" id="import">导入进度</button> <input type="file" id="imp-file" accept=".json,application/json" hidden> <button class="lk" id="reset">清空进度</button></p>
     </div>
   </div>
 </section>
@@ -243,6 +243,46 @@ dialog header .b{border-color:var(--yk);min-height:40px}
 dialog .in{padding:16px 18px 20px}dialog .in .sh div{grid-template-columns:minmax(0,1fr);gap:0}
 .load{padding:40px 0;color:var(--mut)}
 </style>
+<style>
+.rc-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px}
+.rc-bar select{min-height:42px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);font-size:15px}
+.rc-card{min-height:280px;border:1.5px solid var(--ink);border-radius:10px;padding:22px 24px;position:relative;cursor:pointer;background:var(--soft);display:flex;flex-direction:column;gap:10px}
+.rc-card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rc-tag{font-size:14px;color:var(--mut)}
+.rc-q{font-size:20px;font-weight:700;line-height:1.7}
+.rc-word{font:700 clamp(32px,6vw,48px)/1.2 var(--num)}
+.rc-mean{font-size:22px;font-weight:700}
+.rc-a{font-size:17px;line-height:1.95;background:var(--bg);border-left:4px solid var(--ok);padding:12px 16px;border-radius:5px;white-space:normal}
+.rc-div{height:1px;background:var(--line);margin:2px 0}
+.rc-hint{color:var(--mut);font-size:15px;margin-top:auto}
+.rc-ex{font-size:16px;line-height:1.8}
+.rc-act{justify-content:space-between;margin-top:14px}
+.rc-empty{padding:34px 0;color:var(--mut);font-size:17px}
+@media(max-width:520px){.rc-card{padding:16px;min-height:240px}.rc-act .b{padding:0 8px;font-size:14px}.rc-q{font-size:18px}}
+</style>
+<section id="v-recite" hidden><div class="w pn">
+  <h2 id="rc-title">背诵</h2><p class="sub" id="rc-sub"></p>
+  <div id="rc-pick" hidden><div class="row"><button class="b p" data-rec-sub="my">马原提纲背诵</button><button class="b p" data-rec-sub="zy">专业外语单词背诵</button></div></div>
+  <div id="rc-wrap">
+    <div class="rc-bar">
+      <select id="rc-g" aria-label="分组"></select>
+      <select id="rc-f" aria-label="范围"><option value="">全部</option><option value="1">已记住</option><option value="0">还没记住</option></select>
+      <select id="rc-dir" aria-label="背诵方向"><option value="e2c">看英文想中文</option><option value="c2e">看中文想英文</option></select>
+      <label class="ck"><input type="checkbox" id="rc-rand">随机顺序</label>
+      <span id="rc-pos" class="n"></span>
+    </div>
+    <article class="rc-card" id="rc-card" tabindex="0" aria-live="polite"></article>
+    <div class="row rc-act">
+      <button class="b" id="rc-prev">上一张</button>
+      <button class="b p" id="rc-show">显示答案</button>
+      <button class="b" id="rc-again">还没记住</button>
+      <button class="b" id="rc-known">✓ 记住了</button>
+      <button class="b" id="rc-next">下一张</button>
+    </div>
+    <p class="tip" id="rc-stat"></p>
+  </div>
+</div></section>
+
 <section id="v-sheet" hidden><div class="w pn"><h2 data-sheet>小抄</h2><p class="sub"><span data-only="dg">公式和口诀，每条都写了符号的意思。</span><span data-only="en" hidden>考过的词和搭配，按单元排。</span><span data-only="zy" hidden>109 个词的音标、释义和例句，可以遮住一边自己背。</span><span data-only="my" hidden>各章必背要点，按章排列，考前快速过一遍。</span><span data-only="dg en my">做题时点底部的“小抄”，只看当前这一组。</span></p><div id="sh-b"></div></div></section>
 <div class="w load" id="load" role="status">正在载入题库…</div>
 </main>
